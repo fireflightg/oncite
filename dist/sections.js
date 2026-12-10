@@ -2,6 +2,9 @@ const sectionScroll = document.querySelector('.section-scroll');
 const panels = Array.from(document.querySelector('.section-track').children);
 const sectionNav = document.querySelector('.site-logo nav');
 const sectionLinks = Array.from(sectionNav.querySelectorAll('a'));
+const sectionArrows = document.querySelector('.section-arrows');
+const previousArrow = sectionArrows.querySelector('[data-step="-1"]');
+const nextArrow = sectionArrows.querySelector('[data-step="1"]');
 const sectionMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const entranceImage = document.querySelector('#walkman img');
@@ -11,6 +14,10 @@ let entranceNeeded = true;
 let entranceFrame = 0;
 let entranceTimer = 0;
 let sectionSnapTimer = 0;
+let lastWheelAt = -Infinity;
+let wheelDelta = 0;
+let wheelMoved = false;
+const wheelQuietPeriod = 240;
 const scrollSettleDelay = 160;
 const entranceDelay = 2000;
 
@@ -87,6 +94,8 @@ function updateSectionNavigation() {
   sectionLinks[currentIndex]?.removeAttribute('aria-current');
   sectionLinks[index]?.setAttribute('aria-current', 'location');
   currentIndex = index;
+  previousArrow.disabled = index === 0;
+  nextArrow.disabled = index === panels.length - 1;
   document.body.dataset.section = panels[index]?.id || 'home';
 }
 
@@ -98,20 +107,48 @@ function showSection(hash, behavior = 'instant') {
   });
 }
 
-sectionScroll.addEventListener('wheel', event => {
-  if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+function stepSection(direction, updateHash = false) {
+  const index = Math.max(0, Math.min(panels.length - 1, closestSectionIndex() + direction));
+  const hash = `#${panels[index].id}`;
+  if (updateHash && location.hash !== hash) history.pushState(null, '', hash);
+  showSection(hash, sectionMotion.matches ? 'instant' : 'smooth');
+}
 
+sectionScroll.addEventListener('wheel', event => {
+  if (event.ctrlKey) return;
+
+  const horizontal = Math.abs(event.deltaX) >= Math.abs(event.deltaY) || event.shiftKey;
+  const delta = horizontal ? event.deltaX || event.deltaY : event.deltaY;
+  if (!delta) return;
   const panel = event.target.closest('section');
-  if (panel && panel.scrollHeight > panel.clientHeight) {
-    const canScrollDown = event.deltaY > 0 && panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1;
-    const canScrollUp = event.deltaY < 0 && panel.scrollTop > 0;
+
+  if (!horizontal && panel && panel.scrollHeight > panel.clientHeight) {
+    const canScrollDown = delta > 0 && panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1;
+    const canScrollUp = delta < 0 && panel.scrollTop > 0;
     if (canScrollDown || canScrollUp) return;
   }
 
   event.preventDefault();
+  const now = performance.now();
+  if (now - lastWheelAt >= wheelQuietPeriod) {
+    wheelDelta = 0;
+    wheelMoved = false;
+  }
+  lastWheelAt = now;
+  if (wheelMoved) return;
+
   const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? sectionScroll.clientWidth : 1;
-  sectionScroll.scrollLeft += event.deltaY * unit;
+  wheelDelta += delta * unit;
+  if (Math.abs(wheelDelta) < 12) return;
+
+  wheelMoved = true;
+  stepSection(Math.sign(wheelDelta));
 }, { passive: false });
+
+sectionArrows.addEventListener('click', event => {
+  const arrow = event.target.closest('button');
+  if (arrow) stepSection(Number(arrow.dataset.step), true);
+});
 
 sectionNav.addEventListener('click', event => {
   const link = event.target.closest('a');

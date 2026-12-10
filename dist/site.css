@@ -45,6 +45,29 @@ body {
 .site-logo nav { display: flex; gap: clamp(12px, 3vw, 28px); }
 .site-logo a { font-size: 14px; pointer-events: auto; }
 .site-logo [aria-current="location"] { font-weight: 700; }
+.section-arrows {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+.section-arrows button {
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 24px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.section-arrows button:disabled { opacity: .28; cursor: default; }
+.section-arrows button:focus-visible { outline: 2px solid #254cb4; outline-offset: 2px; }
+@media (max-width: 540px) {
+  .site-logo nav { align-self: end; transform: translateY(16px); }
+}
 .site-logo img { display: block; image-rendering: pixelated; }
 
 .star-bursts {
@@ -135,6 +158,7 @@ footer nav {
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
+  scroll-snap-type: x mandatory;
 }
 .section-scroll::-webkit-scrollbar { display: none; }
 
@@ -142,6 +166,8 @@ footer nav {
 .section-track { display: flex; }
 .section-track > section {
   flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   min-width: 0;
   overflow-y: auto;
 }
