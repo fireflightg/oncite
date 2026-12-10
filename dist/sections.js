@@ -26,7 +26,7 @@ function queueWalkmanEntrance() {
 
   if (!homeFullyInView()) {
     entranceNeeded = true;
-    if (!entranceFrame) entranceStage.classList.remove('entrance-hidden');
+    entranceStage.classList.toggle('entrance-hidden', !sectionMotion.matches);
     return;
   }
 
@@ -56,6 +56,11 @@ function playWalkmanFrames() {
   overlay.setAttribute('aria-hidden', 'true');
 
   entranceFrame = requestAnimationFrame(() => {
+    if (!homeFullyInView()) {
+      entranceNeeded = true;
+      entranceFrame = 0;
+      return;
+    }
     const bounds = entranceStage.getBoundingClientRect();
     overlay.style.left = `${bounds.left}px`;
     overlay.style.width = `${bounds.width}px`;
@@ -64,7 +69,7 @@ function playWalkmanFrames() {
     entranceFrame = requestAnimationFrame(() => {
       overlay.remove();
       entranceFrame = requestAnimationFrame(() => {
-        entranceStage.classList.remove('entrance-hidden');
+        entranceStage.classList.toggle('entrance-hidden', !sectionMotion.matches && !homeFullyInView());
         entranceFrame = 0;
       });
     });
