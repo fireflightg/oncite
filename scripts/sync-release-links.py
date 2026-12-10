@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "dist" / "release-links.json"
 SPOTIFY_ARTIST = "5I6XC9NLe7olIUzIZmUA6B"
+MUSIC_VIDEO_TITLE = re.compile(r"\b(?:music video|official video)\b", re.I)
 YOUTUBE_CHANNEL = "UCcWsZSKWGNFj1pUyk8YzmAw"
 
 
@@ -63,7 +64,7 @@ def objects(value):
             yield from objects(child)
 
 
-def youtube_tracks():
+def youtube_uploads():
     page = fetch(f"https://www.youtube.com/channel/{YOUTUBE_CHANNEL}/videos")
     marker = "var ytInitialData = "
     data = json.JSONDecoder().raw_decode(page.split(marker, 1)[1])[0]
@@ -74,7 +75,7 @@ def youtube_tracks():
         title = item["metadata"]["lockupMetadataViewModel"]["title"]["content"]
         video_id = item["contentId"]
         if re.fullmatch(r"[\w-]{11}", video_id):
-            tracks.append((title, f"https://www.youtube.com/watch?v={video_id}"))
+            tracks.append((title, video_id))
     return tracks
 
 
@@ -82,7 +83,8 @@ def sync():
     previous = json.loads(CATALOG.read_text()) if CATALOG.exists() else {}
     catalog = {}
     warnings = []
-    for name, load in (("Spotify", spotify_tracks), ("YouTube", youtube_tracks)):
+    newest_video = previous.get("latestMusicVideo")
+    for name, load in (("Spotify", spotify_tracks), ("YouTube", youtube_uploads)):
         try:
             tracks = load()
             if not tracks:
@@ -91,6 +93,12 @@ def sync():
             warnings.append(f"{name}: {error}")
             catalog[name] = previous.get(name, {})
             continue
+        if name == "YouTube":
+            for title, video_id in tracks:
+                if MUSIC_VIDEO_TITLE.search(title):
+                    newest_video = {"title": title, "id": video_id}
+                    break
+            tracks = [(title, f"https://www.youtube.com/watch?v={video_id}") for title, video_id in tracks]
         by_title = {}
         for title, url in tracks:
             key = " ".join(normalize("NFKC", title).lower().split())
@@ -103,6 +111,9 @@ def sync():
         raise SystemExit("\n".join(warnings))
     for warning in warnings:
         print(warning, file=sys.stderr)
+    if newest_video:
+        catalog["latestMusicVideo"] = newest_video
+        print(f"Latest music video: {newest_video['title']}")
     CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
 

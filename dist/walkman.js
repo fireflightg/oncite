@@ -165,7 +165,7 @@ async function updateTrackLinks(content, track) {
   const platforms = [{ label: 'SoundCloud', url: track.permalink_url }, ...verified];
   setPlatformLinks(content, platforms);
   const title = cleanTrackTitle(track.title).normalize('NFKC').toLowerCase();
-  const fromCatalog = loadReleaseLinks().then(catalog => {
+  const fromCatalog = releaseCatalog.then(catalog => {
     for (const [label, prefix] of [
       ['Spotify', 'https://open.spotify.com/track/'],
       ['YouTube', 'https://www.youtube.com/watch?v=']
@@ -219,6 +219,31 @@ async function loadReleaseLinks() {
   }
   return {};
 }
+
+function showLatestMusicVideo(catalog) {
+  const video = catalog?.latestMusicVideo;
+  if (!video || !/^[\w-]{11}$/.test(video.id) || !video.title) return;
+
+  const frame = document.createElement('iframe');
+  frame.src = `https://www.youtube-nocookie.com/embed/${video.id}`;
+  frame.title = video.title;
+  frame.loading = 'lazy';
+  frame.allowFullscreen = true;
+
+  const link = document.createElement('a');
+  link.href = `https://www.youtube.com/watch?v=${video.id}`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = 'Watch on YouTube';
+
+  const container = document.getElementById('latest-music-video');
+  container.replaceChildren(frame, link);
+  container.hidden = false;
+  document.getElementById('video-placeholder').hidden = true;
+}
+
+const releaseCatalog = loadReleaseLinks();
+releaseCatalog.then(showLatestMusicVideo);
 
 async function loadContent() {
   const response = await fetch('content.json', { cache: 'no-store' });

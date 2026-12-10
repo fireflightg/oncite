@@ -193,3 +193,33 @@ a:focus-visible { outline: 2px solid #254cb4; outline-offset: 4px; }
 @media (max-height: 650px) {
   .walkman-stage:has(.is-playing) .walkman { width: min(50vw, 32svh, 280px); }
 }
+
+#latest-music-video iframe {
+  display: block;
+  width: min(84vw, 640px, 90svh);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  margin-bottom: 10px;
+}
+
+.blue-pixels {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.blue-pixels img {
+  position: absolute;
+  width: clamp(20px, 3.2vw, 36px);
+  height: auto;
+  image-rendering: pixelated;
+}
+.blue-pixels img:nth-child(1) { left: 11%; top: 23%; }
+.blue-pixels img:nth-child(2) { right: 8%; top: 57%; }
+.blue-pixels img:nth-child(3) { left: 19%; bottom: 19%; }
+@media (max-width: 600px) {
+  .blue-pixels img:nth-child(3) { left: 9%; bottom: 14%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blue-pixels { display: none; }
+}
