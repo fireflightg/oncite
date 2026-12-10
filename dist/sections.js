@@ -5,29 +5,43 @@ const sectionLinks = Array.from(sectionNav.querySelectorAll('a'));
 const sectionMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const entranceImage = document.querySelector('#walkman img');
+const entranceStage = entranceImage.closest('.walkman');
 let currentIndex = -1;
 let homeInView = false;
 let entranceFrame = 0;
+let entranceTimer = 0;
 
 function replayWalkmanEntrance() {
-  if (sectionMotion.matches || entranceFrame || !entranceImage.complete || !entranceImage.naturalWidth) return;
+  if (sectionMotion.matches || entranceFrame || entranceTimer) return;
 
+  entranceStage.classList.add('entrance-hidden');
+  entranceTimer = setTimeout(() => {
+    entranceTimer = 0;
+    if (!homeInView || sectionMotion.matches || !entranceImage.naturalWidth) {
+      entranceStage.classList.remove('entrance-hidden');
+      return;
+    }
+
+    playWalkmanFrames();
+  }, 2000);
+}
+
+function playWalkmanFrames() {
   const overlay = entranceImage.cloneNode();
   overlay.alt = '';
   overlay.className = 'walkman-entrance';
   overlay.setAttribute('aria-hidden', 'true');
 
   entranceFrame = requestAnimationFrame(() => {
-    const bounds = entranceImage.closest('.walkman').getBoundingClientRect();
+    const bounds = entranceStage.getBoundingClientRect();
     overlay.style.left = `${bounds.left}px`;
     overlay.style.width = `${bounds.width}px`;
-    entranceImage.classList.add('entrance-hidden');
     document.body.append(overlay);
 
     entranceFrame = requestAnimationFrame(() => {
       overlay.remove();
       entranceFrame = requestAnimationFrame(() => {
-        entranceImage.classList.remove('entrance-hidden');
+        entranceStage.classList.remove('entrance-hidden');
         entranceFrame = 0;
       });
     });
@@ -37,6 +51,11 @@ function replayWalkmanEntrance() {
 function updateSectionNavigation() {
   const isHomeInView = sectionScroll.scrollLeft <= 2;
   if (isHomeInView && !homeInView) replayWalkmanEntrance();
+  if (!isHomeInView && homeInView && entranceTimer) {
+    clearTimeout(entranceTimer);
+    entranceTimer = 0;
+    entranceStage.classList.remove('entrance-hidden');
+  }
   homeInView = isHomeInView;
 
   const index = Math.round(sectionScroll.scrollLeft / sectionScroll.clientWidth);
@@ -85,9 +104,6 @@ addEventListener('resize', () => {
   if (currentIndex >= 0) sectionScroll.scrollLeft = sectionScroll.clientWidth * currentIndex;
 });
 
-entranceImage.addEventListener('load', () => {
-  if (homeInView) replayWalkmanEntrance();
-});
 entranceImage.closest('a').addEventListener('focus', event => {
   if (event.target.matches(':focus-visible')) replayWalkmanEntrance();
 });
