@@ -261,7 +261,6 @@ body[data-section="videos"] > footer { background: #e6f7fb; }
   max-height: none;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  background: #f2f9fc;
 }
 .gallery-pixels {
   position: absolute;
