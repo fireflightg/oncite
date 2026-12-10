@@ -223,3 +223,8 @@ a:focus-visible { outline: 2px solid #254cb4; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .blue-pixels { display: none; }
 }
+
+#videos { background: #e6f7fb; }
+#videos .video-stars { position: absolute; }
+#videos .video-stars span { background: #fff; }
+#videos .media-content { position: relative; }
