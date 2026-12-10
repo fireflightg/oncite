@@ -1,9 +1,9 @@
 # oncite
 
-The source for [oncite.vercel.app](https://oncite.vercel.app/).
+The source for [byoncite.com](https://www.byoncite.com/).
 
-## Update a release
+The Walkman checks the configured SoundCloud artist's public track list when the page opens. It plays the latest available track by release or publication date. If the track list is unavailable, it uses the release configured in [content.json](dist/content.json).
 
-Edit [`dist/content.json`](dist/content.json) to change the song title, image, captions, notes, SoundCloud player, social links, and listening-platform links.
+Use `soundcloudProfile` to change the artist track list. To add verified direct platform links for a track, add them to `trackLinks` under its SoundCloud URL. The site can also look up direct matches in the configured Apple Music artist catalog. For tracks without a verified direct link, the platform is omitted.
 
-Change `release.id` for every new drop. The site uses that ID to show the release popup once per visitor for each release.
+The **Refresh streaming links** GitHub Actions workflow checks the public Spotify and YouTube artist catalogs every hour. It publishes unambiguous track URLs to `dist/release-links.json`. The site checks that catalog when it selects a SoundCloud track. The scheduled job starts once the workflow is on the default branch. Run `python3 scripts/sync-release-links.py` to refresh the bundled catalog locally.

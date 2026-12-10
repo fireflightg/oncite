@@ -1,0 +1,195 @@
+* { box-sizing: border-box; }
+
+:root {
+  --star-shape: polygon(50% 0, 61% 35%, 98% 35%, 68% 56%, 79% 92%, 50% 70%, 21% 92%, 32% 56%, 2% 35%, 39% 35%);
+}
+
+body {
+  height: 100svh;
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #fff;
+  color: #181818;
+  font: 16px/1.5 Arial, sans-serif;
+}
+
+.background-stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.background-stars span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  background: #e6f7fb;
+  clip-path: var(--star-shape);
+  transform: translate(-50%, -50%) rotate(var(--turn));
+}
+
+.site-logo {
+  position: fixed;
+  inset: 14px 20px auto 14px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+.site-logo nav { display: flex; gap: clamp(12px, 3vw, 28px); }
+.site-logo a { font-size: 14px; pointer-events: auto; }
+.site-logo [aria-current="location"] { font-weight: 700; }
+.site-logo img { display: block; image-rendering: pixelated; }
+
+.star-bursts {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.burst-star {
+  position: absolute;
+  aspect-ratio: 1;
+  clip-path: var(--star-shape);
+}
+
+.walkman-stage {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 70px 24px 36px;
+  position: relative;
+}
+
+.walkman-stage:has(.is-playing) {
+  padding-bottom: clamp(210px, 25svh, 245px);
+}
+
+.walkman {
+  width: min(64vw, 340px, 43svh);
+  position: relative;
+}
+
+#walkman, .walkman img { display: block; }
+.walkman img { width: 100%; height: auto; }
+#walkman:hover { cursor: pointer; }
+#walkman {
+  transform-origin: 48% 48.5%;
+  transition: transform 320ms cubic-bezier(.2, .75, .3, 1);
+}
+#walkman.is-playing { transform: rotate(22deg); }
+
+.playback {
+  position: absolute;
+  top: calc(113% + 14px);
+  left: 50%;
+  width: min(90vw, 410px);
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 13px;
+}
+
+#playback-status { margin: 0; }
+
+.playback.is-playing #playback-status {
+  margin: 10px 0 16px;
+  font-size: clamp(20px, 4vw, 32px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.035em;
+  transform: scaleY(1.85);
+}
+
+#listening-links:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  font-size: 14px;
+}
+
+footer {
+  position: relative;
+  padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+}
+
+footer nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px 20px;
+  font-size: 14px;
+}
+
+.section-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.section-scroll::-webkit-scrollbar { display: none; }
+
+.section-viewport, .section-track { height: 100%; }
+.section-track { display: flex; }
+.section-track > section {
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.media-section {
+  display: grid;
+  place-items: center;
+  padding: 78px 24px 32px;
+  position: relative;
+}
+.media-content { text-align: center; }
+.media-content h1, .media-content h2 {
+  margin: 0 0 18px;
+  font-size: clamp(32px, 7vw, 68px);
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.media-content p, .media-content figure { margin: 0; }
+.media-content img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 660px);
+  height: auto;
+  max-height: 55svh;
+  object-fit: contain;
+  margin-inline: auto;
+}
+.media-content figcaption { margin-top: 8px; font-size: 14px; }
+
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid #254cb4; outline-offset: 4px; }
+
+.soundcloud-player {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 640px;
+  height: 166px;
+  clip-path: inset(100%);
+  border: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .background-stars span { scale: .72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #walkman { transition: none; }
+}
+
+@media (max-height: 650px) {
+  .walkman-stage:has(.is-playing) .walkman { width: min(50vw, 32svh, 280px); }
+}

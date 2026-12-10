@@ -1,6 +1,16 @@
 {
   "artist": "oncite",
   "pageDescription": "oncite — music, images, and need that color.",
+  "soundcloudProfile": "https://soundcloud.com/oncite/tracks",
+  "appleMusicArtistId": "1608202664",
+  "trackLinks": {
+    "https://soundcloud.com/oncite/wakeup": [
+      { "label": "Spotify", "url": "https://open.spotify.com/track/7JRQBtf8eH2YjmYjtUEUUy" },
+      { "label": "Apple Music", "url": "https://music.apple.com/us/album/wake-up/6833108666?i=6833108667" },
+      { "label": "YouTube", "url": "https://www.youtube.com/watch?v=fq62-MzHB3M" },
+      { "label": "Amazon Music", "url": "https://music.amazon.com/tracks/B0HR821HQT" }
+    ]
+  },
   "highlightWord": "color",
   "release": {
     "id": "need-that-color-v1",
