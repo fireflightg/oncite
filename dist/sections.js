@@ -118,7 +118,6 @@ galleryGrid.addEventListener('click', event => {
   const image = galleryViewer.querySelector('img');
   image.src = photo.href;
   image.alt = photo.querySelector('img').alt;
-  galleryViewer.querySelector('p').textContent = photo.nextElementSibling.textContent;
   galleryViewer.showModal();
 });
 

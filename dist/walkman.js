@@ -257,7 +257,6 @@ async function loadContent() {
   document.getElementById('gallery-photo').href = release.image;
   galleryImage.src = release.image;
   galleryImage.alt = release.imageAlt;
-  document.getElementById('gallery-caption').textContent = release.caption;
   trackTitle = cleanTrackTitle(release.title);
   walkman.href = release.soundcloud;
   walkman.setAttribute('aria-label', `Play ${trackTitle}`);

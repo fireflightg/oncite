@@ -169,7 +169,6 @@ footer nav {
   object-fit: contain;
   margin-inline: auto;
 }
-.media-content figcaption { margin-top: 8px; font-size: 14px; }
 
 a { color: inherit; text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid #254cb4; outline-offset: 4px; }
@@ -288,7 +287,6 @@ body[data-section="videos"] > footer { background: #e6f7fb; }
 }
 #gallery-viewer::backdrop { background: #000b; }
 #gallery-viewer img { display: block; max-width: 100%; max-height: 74svh; }
-#gallery-viewer p { margin: 8px 0 0; font-size: 14px; }
 #gallery-viewer form { display: flex; justify-content: flex-end; }
 #gallery-viewer button {
   border: 0;
