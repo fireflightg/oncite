@@ -254,6 +254,7 @@ async function loadContent() {
   document.title = content.artist;
   document.querySelector('meta[name="description"]').content = content.pageDescription;
   const galleryImage = document.getElementById('gallery-image');
+  document.getElementById('gallery-photo').href = release.image;
   galleryImage.src = release.image;
   galleryImage.alt = release.imageAlt;
   document.getElementById('gallery-caption').textContent = release.caption;
