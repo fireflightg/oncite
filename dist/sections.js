@@ -10,6 +10,7 @@ let currentIndex = -1;
 let entranceNeeded = true;
 let entranceFrame = 0;
 let entranceTimer = 0;
+let sectionSnapTimer = 0;
 const scrollSettleDelay = 160;
 const entranceDelay = 2000;
 
@@ -76,8 +77,12 @@ function playWalkmanFrames() {
   });
 }
 
+function closestSectionIndex() {
+  return Math.round(sectionScroll.scrollLeft / sectionScroll.clientWidth);
+}
+
 function updateSectionNavigation() {
-  const index = Math.round(sectionScroll.scrollLeft / sectionScroll.clientWidth);
+  const index = closestSectionIndex();
   if (index === currentIndex) return;
   sectionLinks[currentIndex]?.removeAttribute('aria-current');
   sectionLinks[index]?.setAttribute('aria-current', 'location');
@@ -120,6 +125,13 @@ sectionNav.addEventListener('click', event => {
 sectionScroll.addEventListener('scroll', () => {
   updateSectionNavigation();
   queueWalkmanEntrance();
+  clearTimeout(sectionSnapTimer);
+  sectionSnapTimer = setTimeout(() => {
+    const left = closestSectionIndex() * sectionScroll.clientWidth;
+    if (Math.abs(sectionScroll.scrollLeft - left) < 1) return;
+
+    sectionScroll.scrollTo({ left, behavior: sectionMotion.matches ? 'instant' : 'smooth' });
+  }, scrollSettleDelay);
 }, { passive: true });
 panels[0].addEventListener('scroll', queueWalkmanEntrance, { passive: true });
 sectionMotion.addEventListener('change', queueWalkmanEntrance);
