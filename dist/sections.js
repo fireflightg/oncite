@@ -7,82 +7,13 @@ const previousArrow = sectionArrows.querySelector('[data-step="-1"]');
 const nextArrow = sectionArrows.querySelector('[data-step="1"]');
 const sectionMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-const entranceImage = document.querySelector('#walkman img');
-const entranceStage = entranceImage.closest('.walkman');
 let currentIndex = -1;
-let entranceNeeded = true;
-let entranceFrame = 0;
-let entranceTimer = 0;
 let sectionSnapTimer = 0;
 let lastWheelAt = -Infinity;
 let wheelDelta = 0;
 let wheelMoved = false;
 const wheelQuietPeriod = 240;
 const scrollSettleDelay = 160;
-const entranceDelay = 2000;
-
-function homeFullyInView() {
-  const viewport = sectionScroll.getBoundingClientRect();
-  const walkmanBounds = entranceStage.getBoundingClientRect();
-  return Math.abs(sectionScroll.scrollLeft) < 1 &&
-    walkmanBounds.top >= viewport.top - 1 &&
-    walkmanBounds.bottom <= viewport.bottom + 1;
-}
-
-function queueWalkmanEntrance() {
-  clearTimeout(entranceTimer);
-
-  if (!homeFullyInView()) {
-    entranceNeeded = true;
-    entranceStage.classList.toggle('entrance-hidden', !sectionMotion.matches);
-    return;
-  }
-
-  if (sectionMotion.matches) {
-    entranceStage.classList.remove('entrance-hidden');
-    return;
-  }
-  if (entranceFrame || !entranceNeeded) return;
-
-  entranceStage.classList.add('entrance-hidden');
-  // A new scroll event restarts the quiet period and the two-second countdown.
-  entranceTimer = setTimeout(() => {
-    if (!homeFullyInView() || sectionMotion.matches || !entranceImage.naturalWidth) {
-      entranceStage.classList.remove('entrance-hidden');
-      return;
-    }
-
-    entranceNeeded = false;
-    playWalkmanFrames();
-  }, scrollSettleDelay + entranceDelay);
-}
-
-function playWalkmanFrames() {
-  const overlay = entranceImage.cloneNode();
-  overlay.alt = '';
-  overlay.className = 'walkman-entrance';
-  overlay.setAttribute('aria-hidden', 'true');
-
-  entranceFrame = requestAnimationFrame(() => {
-    if (!homeFullyInView()) {
-      entranceNeeded = true;
-      entranceFrame = 0;
-      return;
-    }
-    const bounds = entranceStage.getBoundingClientRect();
-    overlay.style.left = `${bounds.left}px`;
-    overlay.style.width = `${bounds.width}px`;
-    document.body.append(overlay);
-
-    entranceFrame = requestAnimationFrame(() => {
-      overlay.remove();
-      entranceFrame = requestAnimationFrame(() => {
-        entranceStage.classList.toggle('entrance-hidden', !sectionMotion.matches && !homeFullyInView());
-        entranceFrame = 0;
-      });
-    });
-  });
-}
 
 function closestSectionIndex() {
   return Math.round(sectionScroll.scrollLeft / sectionScroll.clientWidth);
@@ -161,7 +92,6 @@ sectionNav.addEventListener('click', event => {
 
 sectionScroll.addEventListener('scroll', () => {
   updateSectionNavigation();
-  queueWalkmanEntrance();
   clearTimeout(sectionSnapTimer);
   sectionSnapTimer = setTimeout(() => {
     const left = closestSectionIndex() * sectionScroll.clientWidth;
@@ -170,18 +100,9 @@ sectionScroll.addEventListener('scroll', () => {
     sectionScroll.scrollTo({ left, behavior: sectionMotion.matches ? 'instant' : 'smooth' });
   }, scrollSettleDelay);
 }, { passive: true });
-panels[0].addEventListener('scroll', queueWalkmanEntrance, { passive: true });
-sectionMotion.addEventListener('change', queueWalkmanEntrance);
 addEventListener('hashchange', () => showSection(location.hash));
 addEventListener('resize', () => {
   if (currentIndex >= 0) sectionScroll.scrollLeft = sectionScroll.clientWidth * currentIndex;
-  queueWalkmanEntrance();
-});
-
-entranceImage.closest('a').addEventListener('focus', event => {
-  if (!event.target.matches(':focus-visible')) return;
-  entranceNeeded = true;
-  queueWalkmanEntrance();
 });
 
 const galleryGrid = document.querySelector('.gallery-grid');
@@ -203,4 +124,3 @@ galleryViewer.addEventListener('click', event => {
 
 showSection(location.hash);
 updateSectionNavigation();
-queueWalkmanEntrance();

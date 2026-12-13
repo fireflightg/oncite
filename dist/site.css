@@ -259,17 +259,6 @@ a:focus-visible { outline: 2px solid #254cb4; outline-offset: 4px; }
 
 body[data-section="videos"] > footer { background: #e6f7fb; }
 
-.walkman-entrance {
-  display: block;
-  position: fixed;
-  top: 0;
-  height: 100%;
-  z-index: 3;
-  object-fit: fill;
-  pointer-events: none;
-}
-.entrance-hidden { opacity: 0; pointer-events: none; }
-
 #gallery .media-content {
   position: relative;
   width: min(100%, 700px);
