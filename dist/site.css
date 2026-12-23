@@ -333,6 +333,21 @@ body[data-section="gallery"] .blue-pixels { display: none; }
   width: 100%;
   max-height: min(43svh, 300px);
 }
+.vinyl-mockup {
+  position: relative;
+  width: min(100%, 43svh, 300px);
+  aspect-ratio: 1;
+}
+.vinyl-mockup .vinyl-record {
+  clip-path: circle(27.2% at 68.2% 50.2%);
+}
+.vinyl-mockup .vinyl-cover {
+  position: absolute;
+  left: 5.5%;
+  top: 19%;
+  width: 61.8%;
+  box-shadow: 1px 1px 3px #0003;
+}
 .store-button {
   min-width: 78px;
   padding: 7px 13px;
