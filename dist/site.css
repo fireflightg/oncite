@@ -305,6 +305,14 @@ body[data-section="gallery"] .blue-pixels { display: none; }
   width: min(100%, 540px);
   margin: 20px auto 0;
 }
+.camcorder-frame {
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid #59616a;
+  border-radius: 3px;
+  background: #292d35;
+  box-shadow: inset 0 1px #757c87, 2px 3px #738a9a50;
+}
 .camcorder-clips video {
   display: block;
   width: 100%;
@@ -314,37 +322,6 @@ body[data-section="gallery"] .blue-pixels { display: none; }
 }
 @media (max-width: 480px) {
   .camcorder-clips { grid-template-columns: minmax(0, 1fr); width: min(70vw, 280px); }
-}
-
-.camcorder-frame {
-  position: relative;
-  border: 1px solid #59616a;
-  border-radius: 9px;
-  padding: 8px;
-  background: linear-gradient(#4a4b4e, #24262a 20%, #151619 85%, #34363b);
-  box-shadow: inset 0 1px #7d7f83, 2px 4px #48607540;
-}
-.camcorder-frame video { border-radius: 5px; }
-.camcorder-frame::after {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border-radius: 5px;
-  background: repeating-linear-gradient(transparent 0 2px, #0002 2px 3px);
-  box-shadow: inset 0 0 13px #0008;
-  pointer-events: none;
-}
-.tape-time {
-  position: absolute;
-  right: 15px;
-  bottom: 13px;
-  z-index: 1;
-  color: #eef5eb;
-  opacity: .80;
-  font: 11px/1 monospace;
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 1px 2px #000;
-  pointer-events: none;
 }
 
 #store .media-content { width: min(100%, 660px); }
