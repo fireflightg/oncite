@@ -338,8 +338,35 @@ body[data-section="gallery"] .blue-pixels { display: none; }
   width: min(100%, 43svh, 300px);
   aspect-ratio: 1;
 }
-.vinyl-mockup .vinyl-record {
-  clip-path: circle(27.2% at 68.2% 50.2%);
+.vinyl-record {
+  position: absolute;
+  top: 23%;
+  left: 41%;
+  width: 54.4%;
+  aspect-ratio: 1;
+  transition: translate 320ms ease;
+}
+.vinyl-record::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #0f1216 0 2%, #c6e1f4 2.5% 29%, transparent 30%),
+    repeating-radial-gradient(circle, transparent 0 1px, #dce5f51c 1.5px, transparent 2px 3px),
+    conic-gradient(from 30deg, #101114, #3d4148, #101114 30%, #151519 49%, #52565c 58%, #131416 75%, #101114);
+  box-shadow: inset 0 0 0 1px #39404a;
+  animation: vinyl-spin 2.6s linear infinite paused;
+}
+@keyframes vinyl-spin {
+  to { rotate: 1turn; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vinyl-mockup:hover .vinyl-record,
+  .store-products figure:has(.store-button:focus-visible) .vinyl-record { translate: 15% 0; }
+  .vinyl-mockup:hover .vinyl-record::before,
+  .store-products figure:has(.store-button:focus-visible) .vinyl-record::before { animation-play-state: running; }
 }
 .vinyl-mockup .vinyl-cover {
   position: absolute;
