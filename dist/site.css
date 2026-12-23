@@ -297,3 +297,21 @@ body[data-section="videos"] > footer { background: #e6f7fb; }
 }
 
 body[data-section="gallery"] .blue-pixels { display: none; }
+
+.camcorder-clips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+  width: min(100%, 540px);
+  margin: 20px auto 0;
+}
+.camcorder-clips video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #171c20;
+}
+@media (max-width: 480px) {
+  .camcorder-clips { grid-template-columns: minmax(0, 1fr); width: min(70vw, 280px); }
+}

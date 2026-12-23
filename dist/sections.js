@@ -6,6 +6,7 @@ const sectionArrows = document.querySelector('.section-arrows');
 const previousArrow = sectionArrows.querySelector('[data-step="-1"]');
 const nextArrow = sectionArrows.querySelector('[data-step="1"]');
 const sectionMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const camcorderClips = document.querySelectorAll('.camcorder-clips video');
 
 let currentIndex = -1;
 let sectionSnapTimer = 0;
@@ -27,7 +28,12 @@ function updateSectionNavigation() {
   currentIndex = index;
   previousArrow.disabled = index === 0;
   nextArrow.disabled = index === panels.length - 1;
-  document.body.dataset.section = panels[index]?.id || 'home';
+  const section = panels[index]?.id || 'home';
+  document.body.dataset.section = section;
+  for (const clip of camcorderClips) {
+    if (section !== 'videos') clip.pause();
+    else if (!sectionMotion.matches) clip.play().catch(() => {});
+  }
 }
 
 function showSection(hash, behavior = 'instant') {
