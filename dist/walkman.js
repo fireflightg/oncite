@@ -239,7 +239,6 @@ function showLatestMusicVideo(catalog) {
   const container = document.getElementById('latest-music-video');
   container.replaceChildren(frame, link);
   container.hidden = false;
-  document.getElementById('video-placeholder').hidden = true;
 }
 
 const releaseCatalog = loadReleaseLinks();

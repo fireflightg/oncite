@@ -62,7 +62,7 @@
           </div>
         </section>
 
-        <section class="media-section" id="videos" aria-labelledby="videos-title">
+        <section class="media-section" id="videos" aria-label="Videos">
           <div class="background-stars video-stars" aria-hidden="true">
             <span style="--x: 6%; --y: 13%; --size: 82px; --turn: -14deg;"></span>
             <span style="--x: 89%; --y: 16%; --size: 58px; --turn: 12deg;"></span>
@@ -74,16 +74,10 @@
             <span style="--x: 95%; --y: 91%; --size: 48px; --turn: -17deg;"></span>
           </div>
           <div class="media-content">
-            <h1 id="videos-title">Videos</h1>
-            <p id="video-placeholder">Music video coming soon.</p>
             <div id="latest-music-video" hidden></div>
             <div class="camcorder-clips" role="group" aria-label="Camcorder clips">
-              <figure class="camcorder-frame">
-                <video src="assets/camcorder/field-walk.mp4" width="640" height="360" aria-label="Walking through tall grass" preload="metadata" muted playsinline loop></video>
-              </figure>
-              <figure class="camcorder-frame">
-                <video src="assets/camcorder/field-portrait.mp4" width="640" height="360" aria-label="Camcorder zoom through the field" preload="metadata" muted playsinline loop></video>
-              </figure>
+              <video src="assets/camcorder/field-walk.mp4" width="640" height="360" aria-label="Walking through tall grass" preload="metadata" muted playsinline loop></video>
+              <video src="assets/camcorder/field-portrait.mp4" width="640" height="360" aria-label="Camcorder zoom through the field" preload="metadata" muted playsinline loop></video>
             </div>
           </div>
         </section>
@@ -114,14 +108,14 @@
         <section class="media-section" id="store" aria-labelledby="store-title">
           <div class="media-content">
             <h2 id="store-title">Store</h2>
-            <div class="store-shelf">
+            <div class="store-products">
               <figure>
-                <img src="assets/store/niche-tee.webp" width="600" height="600" alt="White T-shirt with a small black niche. print and a cobalt blue lowercase i">
-                <button class="shelf-button" type="button">niche. T-shirt</button>
+                <img src="assets/store/niche-tee.webp" width="600" height="750" alt="Oversized white T-shirt with niche 🥹. printed across the chest">
+                <button class="store-button" type="button">niche 🥹.</button>
               </figure>
               <figure>
                 <img src="assets/store/vinyl.webp" width="600" height="600" alt="Black vinyl record in a pale blue sleeve">
-                <button class="shelf-button" type="button">Vinyl</button>
+                <button class="store-button" type="button">Vinyl</button>
               </figure>
             </div>
           </div>
@@ -145,7 +139,7 @@
   <dialog id="store-details" aria-labelledby="store-item-name">
     <h2 id="store-item-name"></h2>
     <p>Coming soon.</p>
-    <form method="dialog"><button class="shelf-button">Close</button></form>
+    <form method="dialog"><button class="store-button">Close</button></form>
   </dialog>
 
   <dialog id="gallery-viewer" aria-label="Gallery photo">

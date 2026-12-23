@@ -129,7 +129,7 @@ galleryViewer.addEventListener('click', event => {
 });
 
 const storeDetails = document.getElementById('store-details');
-for (const button of document.querySelectorAll('.store-shelf button')) {
+for (const button of document.querySelectorAll('.store-products button')) {
   button.addEventListener('click', () => {
     document.getElementById('store-item-name').textContent = button.textContent;
     storeDetails.showModal();
