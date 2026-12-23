@@ -128,5 +128,23 @@ galleryViewer.addEventListener('click', event => {
   if (event.target === galleryViewer) galleryViewer.close();
 });
 
+for (const clip of camcorderClips) {
+  const timestamp = clip.nextElementSibling;
+  clip.addEventListener('timeupdate', () => {
+    const elapsed = Math.floor(clip.currentTime);
+    const minutes = String(Math.floor(elapsed / 60)).padStart(2, '0');
+    const seconds = String(elapsed % 60).padStart(2, '0');
+    timestamp.textContent = `00:${minutes}:${seconds}`;
+  });
+}
+
+const storeDetails = document.getElementById('store-details');
+for (const button of document.querySelectorAll('.store-shelf button')) {
+  button.addEventListener('click', () => {
+    document.getElementById('store-item-name').textContent = button.textContent;
+    storeDetails.showModal();
+  });
+}
+
 showSection(location.hash);
 updateSectionNavigation();

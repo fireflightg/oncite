@@ -40,6 +40,7 @@
       <a href="#home">Home</a>
       <a href="#videos">Videos</a>
       <a href="#gallery">Gallery</a>
+      <a href="#store">Store</a>
     </nav>
   </header>
   <div class="star-bursts" aria-hidden="true"></div>
@@ -79,9 +80,11 @@
             <div class="camcorder-clips" role="group" aria-label="Camcorder clips">
               <figure class="camcorder-frame">
                 <video src="assets/camcorder/field-walk.mp4" width="640" height="360" aria-label="Walking through tall grass" preload="metadata" muted playsinline loop></video>
+                <span class="tape-time" aria-hidden="true">00:00:00</span>
               </figure>
               <figure class="camcorder-frame">
                 <video src="assets/camcorder/field-portrait.mp4" width="640" height="360" aria-label="Camcorder zoom through the field" preload="metadata" muted playsinline loop></video>
+                <span class="tape-time" aria-hidden="true">00:00:00</span>
               </figure>
             </div>
           </div>
@@ -114,6 +117,22 @@
             </div>
           </div>
         </section>
+
+        <section class="media-section" id="store" aria-labelledby="store-title">
+          <div class="media-content">
+            <h2 id="store-title">Store</h2>
+            <div class="store-shelf">
+              <figure>
+                <img src="assets/store/niche-tee.webp" width="600" height="600" alt="Black T-shirt with niche. printed in white">
+                <button class="shelf-button" type="button">niche. T-shirt</button>
+              </figure>
+              <figure>
+                <img src="assets/store/vinyl.webp" width="600" height="600" alt="Black vinyl record in a pale blue sleeve">
+                <button class="shelf-button" type="button">Vinyl</button>
+              </figure>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </main>
@@ -129,6 +148,12 @@
       <a href="https://youtu.be/wY241HZ09Hk?list=OLAK5uy_msa0FBlOxdZjJfO7_5j3-0eZoQ5AGmKLU" target="_blank" rel="noopener">YouTube</a>
     </nav>
   </footer>
+
+  <dialog id="store-details" aria-labelledby="store-item-name">
+    <h2 id="store-item-name"></h2>
+    <p>Coming soon.</p>
+    <form method="dialog"><button class="shelf-button">Close</button></form>
+  </dialog>
 
   <dialog id="gallery-viewer" aria-label="Gallery photo">
     <form method="dialog">
