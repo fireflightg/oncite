@@ -305,6 +305,14 @@ body[data-section="gallery"] .blue-pixels { display: none; }
   width: min(100%, 540px);
   margin: 20px auto 0;
 }
+.camcorder-frame {
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid #59616a;
+  border-radius: 3px;
+  background: #292d35;
+  box-shadow: inset 0 1px #757c87, 2px 3px #738a9a50;
+}
 .camcorder-clips video {
   display: block;
   width: 100%;
