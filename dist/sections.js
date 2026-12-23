@@ -6,6 +6,7 @@ const sectionArrows = document.querySelector('.section-arrows');
 const previousArrow = sectionArrows.querySelector('[data-step="-1"]');
 const nextArrow = sectionArrows.querySelector('[data-step="1"]');
 const sectionMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const vinylMockup = document.querySelector('.vinyl-mockup');
 const camcorderClips = document.querySelectorAll('.camcorder-clips video');
 
 let currentIndex = -1;
@@ -30,6 +31,7 @@ function updateSectionNavigation() {
   nextArrow.disabled = index === panels.length - 1;
   const section = panels[index]?.id || 'home';
   document.body.dataset.section = section;
+  if (section !== 'store') vinylMockup.setAttribute('aria-pressed', 'false');
   for (const clip of camcorderClips) {
     if (section !== 'videos') clip.pause();
     else if (!sectionMotion.matches) clip.play().catch(() => {});
@@ -128,8 +130,13 @@ galleryViewer.addEventListener('click', event => {
   if (event.target === galleryViewer) galleryViewer.close();
 });
 
+vinylMockup.addEventListener('click', () => {
+  const spinning = vinylMockup.getAttribute('aria-pressed') === 'true';
+  vinylMockup.setAttribute('aria-pressed', String(!spinning));
+});
+
 const storeDetails = document.getElementById('store-details');
-for (const button of document.querySelectorAll('.store-products button')) {
+for (const button of document.querySelectorAll('.store-products .store-button')) {
   button.addEventListener('click', () => {
     document.getElementById('store-item-name').textContent = button.textContent;
     storeDetails.showModal();
